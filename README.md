@@ -1,66 +1,19 @@
-import java.util.Scanner;
+# Lantern Keep
 
-public class Game {
-    private Player player;
+Sean L. Maynor | Week 1 Game Structure
 
-    public void run(Scanner input) {
-        boolean running = true;
-        while (running) {
-            showMenu();
-            if (!input.hasNextLine()) {
-                break;
-            }
-            String choice = input.nextLine().trim();
-            switch (choice) {
-                case "1":
-                    startGame(input);
-                    break;
-                case "2":
-                    showStatus();
-                    break;
-                case "3":
-                    System.out.println("Start a game, then check your status. Exploration is coming next.");
-                    break;
-                case "4":
-                    running = false;
-                    break;
-                default:
-                    System.out.println("Please enter a number from 1 to 4.");
-            }
-        }
-        System.out.println("Goodbye, traveler!");
-    }
+A Java console adventure that begins at the gatehouse. Choose 1 to enter your name, 2 to check your health, 3 for instructions, or 4 to exit. Exploration is planned for a later milestone.
 
-    private void showMenu() {
-        System.out.println("\n=== Lantern Keep ===");
-        System.out.println("1. New game");
-        System.out.println("2. Player status");
-        System.out.println("3. How to play");
-        System.out.println("4. Exit");
-        System.out.print("Choose an option: ");
-    }
+## Run in Eclipse
 
-    private void startGame(Scanner input) {
-        System.out.print("Enter your name: ");
-        if (!input.hasNextLine()) {
-            return;
-        }
-        String name = input.nextLine().trim();
-        if (name.isEmpty()) {
-            System.out.println("A name is required. Returning to the menu.");
-            return;
-        }
-        player = new Player(name);
-        Room entrance = new Room("Gatehouse", "A single lantern burns beside the locked gate.");
-        System.out.println("Welcome, " + player.getName() + "!");
-        entrance.describe();
-    }
+1. Check out the `week1` branch.
+2. Choose File > Import > General > Existing Projects into Workspace and select the repository folder.
+3. Open `src/Main.java` and choose Run As > Java Application.
+4. Enter menu choices in the Console.
 
-    private void showStatus() {
-        if (player == null) {
-            System.out.println("Start a new game first.");
-        } else {
-            System.out.println(player.getName() + " | Health: " + player.getHealth());
-        }
-    }
-}
+## Program structure
+
+- Main opens the Scanner and starts the game.
+- Game handles the menu loop, input validation, and player status.
+- Player stores the player's name and health.
+- Room displays the starting location and its description.
